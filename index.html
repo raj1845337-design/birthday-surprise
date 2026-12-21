@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff5f7">
+  <title>A Birthday Surprise for My Best Friend</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: ui-rounded, "Segoe UI", system-ui, sans-serif;
+      color: #48263f;
+      background: #fff5f7;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+    }
+    * { box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 2rem 1rem;
+      overflow-x: hidden;
+      background: radial-gradient(ellipse at 12% 18%, #ffe1ea 0, transparent 34%),
+                  radial-gradient(ellipse at 88% 82%, #e9e3ff 0, transparent 36%), #fff9f5;
+    }
+    main {
+      position: relative;
+      width: min(100%, 720px);
+      padding: clamp(2rem, 7vw, 4.5rem);
+      text-align: center;
+      border: 1px solid #fff;
+      border-radius: 2rem;
+      background: rgb(255 255 255 / 84%);
+      box-shadow: 0 24px 80px rgb(112 58 100 / 13%);
+      backdrop-filter: blur(12px);
+    }
+    .eyebrow {
+      display: inline-block;
+      margin: 0 0 1.25rem;
+      padding: .5rem .85rem;
+      border-radius: 99px;
+      background: #fff0f4;
+      color: #9c4775;
+      font-size: .82rem;
+      font-weight: 750;
+      letter-spacing: .11em;
+      text-transform: uppercase;
+    }
+    .cake { margin: 0 0 .4rem; font-size: 4.25rem; line-height: 1; }
+    h1 { margin: .5rem 0 1rem; font-size: clamp(2.4rem, 8vw, 4.5rem); line-height: 1.04; letter-spacing: -.055em; }
+    h1 span { color: #df6092; }
+    .intro { max-width: 34rem; margin: 0 auto; color: #795b72; font-size: clamp(1.05rem, 3vw, 1.2rem); line-height: 1.75; }
+    button {
+      margin-top: 2rem;
+      padding: .95rem 1.4rem;
+      border: 0;
+      border-radius: 99px;
+      background: #cf4c82;
+      color: white;
+      font: inherit;
+      font-weight: 750;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgb(207 76 130 / 25%);
+      transition: transform .18s ease, background .18s ease;
+    }
+    button:hover { transform: translateY(-2px); background: #b83d71; }
+    button:focus-visible { outline: 3px solid #48263f; outline-offset: 4px; }
+    .note {
+      max-width: 34rem;
+      margin: 1.5rem auto 0;
+      padding: 1.4rem;
+      border-radius: 1.25rem;
+      background: #fff5f7;
+      color: #68435e;
+      line-height: 1.75;
+      animation: arrive .45s ease both;
+    }
+    .note[hidden] { display: none; }
+    .note p { margin: 0; }
+    .note p + p { margin-top: .8rem; }
+    .footer { margin: 2rem 0 0; color: #a18399; font-size: .9rem; }
+    .confetti { position: fixed; top: -1rem; z-index: 2; pointer-events: none; animation: fall 2.8s linear forwards; }
+    @keyframes arrive { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes fall { to { transform: translate(var(--drift), 110vh) rotate(720deg); opacity: .8; } }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="eyebrow">A little something just for you</p>
+    <p class="cake" aria-hidden="true">🎂</p>
+    <h1>Happy birthday,<br><span>best friend!</span></h1>
+    <p class="intro">Today is all about celebrating the wonderfully one-of-a-kind person you are. I hope your day is full of big laughs, sweet treats, and everything that makes you happiest.</p>
+    <button id="surprise-button" type="button" aria-expanded="false" aria-controls="surprise-note">Open your birthday surprise ✨</button>
+    <section class="note" id="surprise-note" aria-live="polite" hidden>
+      <p>I'm so lucky to have you in my corner. Thanks for being the person who makes ordinary days brighter and every adventure more fun.</p>
+      <p>Here's to another year of unforgettable memories, ridiculous jokes, and all the good things you deserve. Love you lots! 💖</p>
+    </section>
+    <p class="footer">Make a wish — this one's your day 🌷</p>
+  </main>
+  <script>
+    const button = document.querySelector('#surprise-button');
+    const note = document.querySelector('#surprise-note');
+    const colors = ['#df6092', '#f4c95d', '#8e79d6', '#76c8b3', '#f28c72'];
+
+    button.addEventListener('click', () => {
+      const opening = note.hidden;
+      note.hidden = !opening;
+      button.setAttribute('aria-expanded', String(opening));
+      button.textContent = opening ? 'Surprise opened 💖' : 'Open your birthday surprise ✨';
+      if (opening && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        for (let i = 0; i < 36; i += 1) {
+          const piece = document.createElement('span');
+          piece.className = 'confetti';
+          piece.setAttribute('aria-hidden', 'true');
+          piece.textContent = i % 3 === 0 ? '✦' : '●';
+          piece.style.left = `${Math.random() * 100}vw`;
+          piece.style.color = colors[i % colors.length];
+          piece.style.fontSize = `${10 + Math.random() * 10}px`;
+          piece.style.setProperty('--drift', `${(Math.random() - .5) * 180}px`);
+          piece.style.animationDelay = `${Math.random() * .5}s`;
+          document.body.append(piece);
+          piece.addEventListener('animationend', () => piece.remove(), { once: true });
+        }
+      }
+    });
+  </script>
+</body>
+</html>
